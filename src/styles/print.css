@@ -1,0 +1,271 @@
+/**
+ * Print-friendly styles for chat messages and conversations
+ * These styles are applied when users print or export chat conversations
+ */
+
+@media print {
+  /* Hide non-essential elements when printing */
+  .no-print,
+  [data-no-print],
+  .sidebar,
+  .chat-input,
+  .settings-dialog,
+  .loading-indicator,
+  .scroll-indicator,
+  button:not(.print-button),
+  .overlay-buttons,
+  .mobile-header,
+  .chat-sidebar {
+    display: none !important;
+  }
+
+  /* Optimize page layout for printing */
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+  }
+
+  /* Main chat container */
+  .chat-messages,
+  .message-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Message styling for print */
+  .message-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    page-break-inside: avoid;
+  }
+
+  /* User messages */
+  .message-item.user-message {
+    background-color: #f8f9fa;
+    margin-left: 2rem;
+  }
+
+  /* Assistant messages */
+  .message-item.assistant-message {
+    background-color: #fff;
+    margin-right: 2rem;
+  }
+
+  /* Message content */
+  .message-content {
+    font-size: 11pt;
+    line-height: 1.3;
+    color: #333;
+  }
+
+  /* Code blocks in messages */
+  .message-content pre,
+  .message-content code {
+    background-color: #f5f5f5 !important;
+    border: 1px solid #ddd;
+    padding: 0.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 10pt;
+    color: #000;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  /* Lists in messages */
+  .message-content ul,
+  .message-content ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .message-content li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Message metadata */
+  .message-timestamp {
+    font-size: 9pt;
+    color: #666;
+    margin-top: 0.25rem;
+  }
+
+  /* Message role indicators */
+  .message-role {
+    font-weight: bold;
+    font-size: 10pt;
+    margin-bottom: 0.25rem;
+  }
+
+  .message-role.user {
+    color: #0066cc;
+  }
+
+  .message-role.assistant {
+    color: #009900;
+  }
+
+  /* Images in messages */
+  .message-image {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    margin: 0.5rem 0;
+    page-break-inside: avoid;
+  }
+
+  /* File attachments */
+  .message-attachment {
+    font-size: 10pt;
+    color: #666;
+    border: 1px solid #ddd;
+    padding: 0.25rem;
+    margin: 0.25rem 0;
+    background-color: #f9f9f9;
+  }
+
+  /* Chat session header */
+  .chat-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    page-break-after: avoid;
+  }
+
+  .chat-title {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+  }
+
+  .chat-metadata {
+    font-size: 10pt;
+    color: #666;
+    margin-top: 0.25rem;
+  }
+
+  /* Page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* Links */
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  a:after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #666;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 0.25rem;
+    text-align: left;
+    font-size: 10pt;
+  }
+
+  th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+  }
+
+  /* Markdown elements */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000;
+    margin: 1rem 0 0.5rem 0;
+    page-break-after: avoid;
+  }
+
+  h1 { font-size: 16pt; }
+  h2 { font-size: 14pt; }
+  h3 { font-size: 12pt; }
+  h4, h5, h6 { font-size: 11pt; }
+
+  p {
+    margin: 0.5rem 0;
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Blockquotes */
+  blockquote {
+    border-left: 3px solid #ddd;
+    padding-left: 1rem;
+    margin: 0.5rem 0;
+    font-style: italic;
+    color: #666;
+  }
+
+  /* Print utilities */
+  .print-only {
+    display: block !important;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+
+  /* Footer for printed pages */
+  @page {
+    margin: 1in;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #666;
+    }
+  }
+
+  /* Ensure proper spacing between pages */
+  .message-item:nth-child(20n) {
+    page-break-after: always;
+  }
+}
+
+/* Print button styling (visible on screen) */
+@media screen {
+  .print-button {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+  }
+
+  .print-button:hover {
+    background: #f5f5f5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .print-button:active {
+    transform: translateY(1px);
+  }
+}

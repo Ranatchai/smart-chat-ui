@@ -1,0 +1,28 @@
+/* Main application styles */
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Ensure proper keyboard focus styles */
+.app *:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for interactive elements */
+.app button,
+.app input,
+.app textarea,
+.app select {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Print styles integration */
+@media print {
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+}
